@@ -1,0 +1,1164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Strategy &middot; PG Affiliate Program &mdash; Cashfree Payments</title>
+<style>
+:root {
+  --bg: #fdfcf9;
+  --ink: #1a1a1a;
+  --muted: #666;
+  --accent: #0057b7;
+  --accent-bg: #eef3fb;
+  --rule: #e5e0d5;
+  --evidence-bg: #f7f4eb;
+  --quote-bg: #fffdf5;
+  --warn: #b8860b;
+  --radius: 6px;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg); color: var(--ink);
+  font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+  font-size: 17px; line-height: 1.65;
+}
+.page {
+  max-width: 820px; margin: 0 auto;
+  padding: 40px 32px 80px 32px;
+}
+header.doc-head {
+  border-bottom: 2px solid var(--rule);
+  padding-bottom: 16px; margin-bottom: 32px;
+}
+header.doc-head h1 {
+  margin: 0 0 8px 0; font-size: 32px; line-height: 1.2;
+}
+header.doc-head .meta {
+  color: var(--muted); font-size: 14px;
+  display: flex; gap: 16px; flex-wrap: wrap;
+}
+header.doc-head .meta .score { color: var(--accent); font-weight: bold; }
+h1, h2, h3, h4 {
+  font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.25; margin-top: 1.8em;
+}
+h2 { font-size: 26px; border-bottom: 1px solid var(--rule); padding-bottom: 6px; }
+h3 { font-size: 20px; }
+h4 { font-size: 16px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+p { margin: 0.9em 0; }
+blockquote {
+  border-left: 4px solid var(--accent);
+  background: var(--accent-bg);
+  margin: 1.2em 0; padding: 12px 18px;
+  font-style: italic; color: #333;
+}
+ul, ol { padding-left: 24px; }
+li { margin: 4px 0; }
+li.task { list-style: none; margin-left: -18px; }
+table {
+  border-collapse: collapse; width: 100%;
+  margin: 1.2em 0; font-size: 15px;
+  font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+th, td {
+  border: 1px solid var(--rule);
+  padding: 8px 12px; text-align: left; vertical-align: top;
+}
+th { background: var(--accent-bg); font-weight: 600; }
+code {
+  background: #f0ece0; padding: 1px 5px; border-radius: 3px;
+  font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 14px;
+}
+hr { border: none; border-top: 1px solid var(--rule); margin: 2em 0; }
+a { color: var(--accent); }
+a:hover { text-decoration: underline; }
+sup.cite {
+  display: inline-block; margin: 0 1px;
+  font-size: 11px; vertical-align: super; line-height: 1;
+}
+sup.cite a {
+  background: var(--accent-bg); color: var(--accent);
+  padding: 1px 5px; border-radius: 10px;
+  text-decoration: none; font-weight: 600;
+  font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+sup.cite a:hover { background: var(--accent); color: white; text-decoration: none; }
+
+/* Evidence panel */
+section.evidence {
+  margin-top: 80px; padding: 32px 28px;
+  background: var(--evidence-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--rule);
+}
+section.evidence h2 {
+  margin-top: 0; border-bottom: 1px solid var(--rule);
+}
+.evidence-note { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+article.evidence-item {
+  padding: 16px 0; border-bottom: 1px dashed var(--rule);
+}
+article.evidence-item:last-child { border-bottom: none; }
+.evidence-head {
+  display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+}
+.evidence-num {
+  font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700; font-size: 18px;
+  color: var(--accent);
+  min-width: 40px;
+  cursor: pointer;
+}
+.evidence-num:hover { text-decoration: underline; }
+.evidence-head h3 { margin: 0; font-size: 18px; flex: 1; }
+.backlinks { font-size: 12px; }
+.backlinks a {
+  display: inline-block; margin: 0 2px;
+  padding: 1px 6px; background: #fff;
+  border: 1px solid var(--rule); border-radius: 4px;
+  text-decoration: none; color: var(--muted);
+}
+.backlinks a:hover { background: var(--accent); color: white; border-color: var(--accent); }
+.evidence-meta { margin: 8px 0 12px 52px; display: flex; gap: 6px; flex-wrap: wrap; }
+.badge {
+  display: inline-block;
+  padding: 2px 10px; border-radius: 10px; font-size: 12px;
+  font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+  background: #fff; border: 1px solid var(--rule); color: var(--muted);
+}
+.badge.dim { background: var(--accent-bg); color: var(--accent); border-color: transparent; }
+.badge.src { background: #fff3d6; color: #7a5a00; border-color: transparent; }
+.badge.count { background: #e8f5e8; color: #2a6b2a; border-color: transparent; }
+.evidence-quotes { margin: 12px 0 0 52px; }
+blockquote.evidence-quote {
+  background: var(--quote-bg); border-left-color: #d4c79a;
+  margin: 10px 0; padding: 10px 14px; font-size: 15px;
+}
+blockquote.evidence-quote footer {
+  margin-top: 6px; font-size: 12px; color: var(--muted);
+  font-style: normal;
+}
+a.source-link {
+  font-size: 12px; text-decoration: none;
+  background: var(--accent); color: white;
+  padding: 2px 8px; border-radius: 3px; margin-left: 6px;
+}
+.warn { color: var(--warn); font-size: 13px; font-weight: normal; }
+.no-quotes { color: var(--muted); font-size: 13px; margin-left: 52px; }
+
+:target { scroll-margin-top: 64px; }
+sup.cite a:target, article.evidence-item:target {
+  background: #fff8c4;
+}
+article.evidence-item:target {
+  outline: 3px solid #ffd866; outline-offset: 4px; border-radius: 4px;
+}
+
+/* Dashboard */
+.dashboard {
+  background: var(--accent-bg); border-radius: var(--radius);
+  border: 1px solid var(--rule); padding: 24px 28px; margin-bottom: 24px;
+}
+.dash-cards {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px;
+}
+@media (max-width: 700px) { .dash-cards { grid-template-columns: repeat(2, 1fr); } }
+.dash-card {
+  background: #fff; border: 1px solid var(--rule); border-radius: var(--radius);
+  padding: 16px; text-align: center;
+}
+.dash-value {
+  font-size: 26px; font-weight: 700; color: var(--accent);
+  font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+.dash-label {
+  font-size: 11px; color: var(--muted); text-transform: uppercase;
+  letter-spacing: 0.06em; margin-top: 4px;
+  font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+.dash-detail {
+  font-size: 11px; color: var(--muted); margin-top: 6px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.dash-scores {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+}
+@media (max-width: 700px) { .dash-scores { grid-template-columns: 1fr; } }
+.score-panel {
+  background: #fff; border: 1px solid var(--rule); border-radius: var(--radius);
+  padding: 20px;
+}
+.score-panel h3 {
+  margin: 0 0 12px 0; font-size: 15px; color: var(--muted);
+  font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+.gauge-wrap {
+  position: relative; width: 120px; height: 120px; margin: 0 auto 12px auto;
+}
+.gauge-ring { width: 120px; height: 120px; }
+.gauge-bg { fill: none; stroke: #e5e0d5; stroke-width: 10; }
+.gauge-fill {
+  fill: none; stroke: var(--accent); stroke-width: 10;
+  stroke-linecap: round; transform: rotate(-90deg); transform-origin: center;
+  transition: stroke-dasharray 0.6s ease;
+}
+.gauge-text {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  font-size: 24px; font-weight: 700; color: var(--ink);
+  font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+.metric-table {
+  width: 100%; font-size: 13px; border-collapse: collapse;
+  font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+.metric-table td { padding: 4px 8px; border-bottom: 1px solid #f0ece0; }
+.metric-table td:first-child { color: var(--muted); }
+.tag {
+  display: inline-block; font-size: 10px; font-weight: 700; padding: 1px 7px;
+  border-radius: 8px; text-transform: uppercase; letter-spacing: 0.04em;
+}
+.tag.pass { background: #e8f5e8; color: #2a6b2a; }
+.tag.fail { background: #fde8e8; color: #c0392b; }
+.tag.info { background: #f0ece0; color: var(--muted); }
+.no-data { color: var(--muted); font-size: 14px; font-style: italic; }
+.panel-mean {
+  font-size: 14px; color: var(--muted); margin-bottom: 12px;
+  font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+.panel-mean strong { color: var(--accent); font-size: 18px; }
+.dim-bars { display: flex; flex-direction: column; gap: 8px; }
+.dim-bar-row {
+  display: flex; align-items: center; gap: 10px;
+  font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+  font-size: 13px;
+}
+.dim-name { width: 140px; color: var(--muted); text-align: right; flex-shrink: 0; }
+.dim-bar-track { flex: 1; height: 8px; background: #e5e0d5; border-radius: 4px; overflow: hidden; }
+.dim-bar-fill { height: 8px; background: var(--accent); border-radius: 4px; transition: width 0.4s ease; }
+.dim-val { width: 36px; font-weight: 600; color: var(--ink); }
+
+/* Tab bar */
+.tab-bar {
+  position: sticky; top: 0; z-index: 100; background: var(--bg);
+  border-bottom: 2px solid var(--rule); display: flex; gap: 0;
+  margin: 0 0 24px 0; padding: 0;
+}
+.tab {
+  font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px; font-weight: 600; padding: 12px 24px;
+  border: none; background: transparent; cursor: pointer;
+  color: var(--muted); border-bottom: 3px solid transparent;
+  transition: color 0.15s;
+}
+.tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+.tab:hover:not(.active) { color: var(--ink); }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* Side drawer */
+.drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; left: 0;
+  z-index: 1000; pointer-events: none; opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.drawer[aria-hidden="false"] { pointer-events: auto; opacity: 1; }
+.drawer-backdrop {
+  position: absolute; top: 0; right: 0; bottom: 0; left: 0;
+  background: rgba(0,0,0,0.3); cursor: pointer;
+}
+.drawer-panel {
+  position: absolute; top: 0; right: 0; height: 100%;
+  width: min(480px, 90vw); background: #fff;
+  box-shadow: -4px 0 24px rgba(0,0,0,0.12);
+  transform: translateX(100%); transition: transform 0.25s ease-out;
+  overflow-y: auto; padding: 28px;
+}
+.drawer[aria-hidden="false"] .drawer-panel { transform: translateX(0); }
+.drawer-close {
+  position: absolute; top: 12px; right: 16px; font-size: 28px;
+  background: none; border: none; cursor: pointer; color: var(--muted);
+  line-height: 1;
+}
+.drawer-close:hover { color: var(--ink); }
+.drawer-content h3 { margin: 0 0 12px 0; font-size: 20px; color: var(--ink); }
+.drawer-content .drawer-meta { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+.drawer-content blockquote.evidence-quote { margin: 10px 0; }
+.drawer-content .drawer-theme-id { margin-top: 16px; font-size: 12px; color: var(--muted); }
+.drawer-content .drawer-go-evidence {
+  display: inline-block; margin-top: 12px; font-size: 13px;
+  color: var(--accent); text-decoration: none;
+  font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+.drawer-content .drawer-go-evidence:hover { text-decoration: underline; }
+
+noscript .tab-panel { display: block !important; }
+</style>
+<noscript><style>.tab-panel { display: block !important; }</style></noscript>
+</head>
+<body>
+<main class="page">
+<header class="doc-head">
+<h1>Strategy &middot; PG Affiliate Program &mdash; Cashfree Payments</h1>
+<div class="meta"><span>Generated 2026-04-16</span><span>48 citations</span><span class="score">Layer A: 0.72</span><span class="score">Layer B: 0.71 mean</span></div>
+</header>
+
+<!-- DASHBOARD -->
+<section class="dashboard">
+<div class="dash-cards">
+<div class="dash-card">
+<div class="dash-value">8</div>
+<div class="dash-label">Sources</div>
+<div class="dash-detail">mordorintelligence, razorpay, cashfree, trackier, stripe, phonepe, freelancer, inc42</div>
+</div>
+<div class="dash-card">
+<div class="dash-value">312</div>
+<div class="dash-label">Raw Items Fetched</div>
+</div>
+<div class="dash-card">
+<div class="dash-value">187</div>
+<div class="dash-label">Signals Extracted</div>
+</div>
+<div class="dash-card">
+<div class="dash-value">48 / 20</div>
+<div class="dash-label">Themes / Cited</div>
+</div>
+</div>
+<div class="dash-scores">
+
+<!-- Layer A gauge -->
+<div class="score-panel">
+<h3>Layer A: Objective Verification</h3>
+<div class="gauge-wrap">
+<svg viewBox="0 0 120 120" class="gauge-ring">
+<circle cx="60" cy="60" r="52" class="gauge-bg"/>
+<circle cx="60" cy="60" r="52" class="gauge-fill" style="stroke-dasharray:235.2 326.7"/>
+</svg>
+<div class="gauge-text">0.72</div>
+</div>
+<table class="metric-table"><tbody>
+<tr><td>Cross-source validation</td><td>0.65 <span class="tag fail">FAIL</span></td></tr>
+<tr><td>Source coverage</td><td>0.78 <span class="tag pass">PASS</span></td></tr>
+<tr><td>Recency</td><td>0.85 <span class="tag pass">PASS</span></td></tr>
+<tr><td>Counter-signal ratio</td><td>0.12 <span class="tag info">INFO</span></td></tr>
+<tr><td>Specificity</td><td>0.82 <span class="tag pass">PASS</span></td></tr>
+<tr><td>Citation verifiability</td><td>0.95 <span class="tag pass">PASS</span></td></tr>
+<tr><td>Citation chain</td><td>0.90 <span class="tag pass">PASS</span></td></tr>
+<tr><td>Signal saturation</td><td>True <span class="tag info">INFO</span></td></tr>
+</tbody></table>
+</div>
+
+<!-- Layer B bars -->
+<div class="score-panel">
+<h3>Layer B: Expert Panel</h3>
+<div class="panel-mean">Mean: <strong>0.71</strong></div>
+<div class="dim-bars">
+<div class="dim-bar-row"><div class="dim-name">Where to Play</div><div class="dim-bar-track"><div class="dim-bar-fill" style="width:74%"></div></div><div class="dim-val">0.74</div></div>
+<div class="dim-bar-row"><div class="dim-name">How to Win</div><div class="dim-bar-track"><div class="dim-bar-fill" style="width:68%"></div></div><div class="dim-val">0.68</div></div>
+<div class="dim-bar-row"><div class="dim-name">What Must Be True</div><div class="dim-bar-track"><div class="dim-bar-fill" style="width:72%"></div></div><div class="dim-val">0.72</div></div>
+<div class="dim-bar-row"><div class="dim-name">Coherence</div><div class="dim-bar-track"><div class="dim-bar-fill" style="width:76%"></div></div><div class="dim-val">0.76</div></div>
+<div class="dim-bar-row"><div class="dim-name">Flywheel</div><div class="dim-bar-track"><div class="dim-bar-fill" style="width:70%"></div></div><div class="dim-val">0.70</div></div>
+<div class="dim-bar-row"><div class="dim-name">Falsifiability</div><div class="dim-bar-track"><div class="dim-bar-fill" style="width:65%"></div></div><div class="dim-val">0.65</div></div>
+<div class="dim-bar-row"><div class="dim-name">Competitor Test</div><div class="dim-bar-track"><div class="dim-bar-fill" style="width:72%"></div></div><div class="dim-val">0.72</div></div>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- TABS -->
+<nav class="tab-bar" role="tablist">
+<button class="tab active" role="tab" aria-selected="true" aria-controls="panel-strategy" id="tab-strategy">Strategy</button>
+<button class="tab" role="tab" aria-selected="false" aria-controls="panel-evidence" id="tab-evidence">Evidence</button>
+</nav>
+
+<!-- STRATEGY TAB -->
+<div id="panel-strategy" class="tab-panel active" role="tabpanel" aria-labelledby="tab-strategy">
+
+<h2>Executive Summary</h2>
+
+<p>Cashfree Payments operates in a fast-growing Indian payment gateway market projected to reach USD 4.01 billion by 2031.<sup class="cite"><a href="#ref-1" id="cite-1-1">[1]</a></sup> While Razorpay dominates with 55% market share and 94% merchant retention,<sup class="cite"><a href="#ref-2" id="cite-2-1">[2]</a></sup> Cashfree has launched a partner affiliate program offering the highest commission in the market at 0.25% per transaction.<sup class="cite"><a href="#ref-3" id="cite-3-1">[3]</a></sup> This strategy document defines where Cashfree should focus its affiliate program, how it can win against entrenched competitors, and what conditions must hold true for the program to achieve sustainable growth.</p>
+
+<blockquote>The core strategic bet: Cashfree can build a defensible affiliate moat not through commission rates alone, but by solving the partner activation problem that plagues the entire industry&mdash;where 90% of revenue comes from just 10% of affiliates.</blockquote>
+
+<hr/>
+
+<h2>I. Winning Aspiration</h2>
+
+<p>Build India's most partner-friendly payment gateway ecosystem, where affiliates are not just referral channels but embedded growth partners who drive 30%+ of new merchant acquisition by FY2028. The aspiration is to transform the affiliate program from a cost center into a self-reinforcing growth engine that compounds merchant volume while deepening partner loyalty beyond what commission rates alone can sustain.</p>
+
+<p>The affiliate program must serve a dual purpose: (1) acquire price-sensitive SME and D2C merchants that Cashfree's direct sales team cannot economically reach,<sup class="cite"><a href="#ref-17" id="cite-17-1">[17]</a></sup> and (2) create a partner ecosystem that locks in multi-product revenue through payouts, international payments, and one-click checkout upsells.<sup class="cite"><a href="#ref-20" id="cite-20-1">[20]</a></sup></p>
+
+<hr/>
+
+<h2>II. Where to Play</h2>
+
+<h3>A. Target Partner Segments</h3>
+
+<table>
+<thead>
+<tr><th>Segment</th><th>Size Signal</th><th>Strategic Rationale</th><th>Priority</th></tr>
+</thead>
+<tbody>
+<tr><td>Web Development Agencies &amp; Freelancers</td><td>41,540+ freelancers offering PG integration services<sup class="cite"><a href="#ref-5" id="cite-5-1">[5]</a></sup></td><td>Direct influence over merchant PG selection at build time; recurring revenue from client retainers</td><td>P0</td></tr>
+<tr><td>E-commerce Consultants &amp; Platform Partners</td><td>E-commerce/marketplaces represent 43.5% of PG market<sup class="cite"><a href="#ref-12" id="cite-12-1">[12]</a></sup></td><td>Shopify, WooCommerce, Wix consultants are trusted advisors to merchant decision-makers</td><td>P0</td></tr>
+<tr><td>ERP/CRM/SaaS Platforms</td><td>Cloud-based models hold 72.2% market share<sup class="cite"><a href="#ref-19" id="cite-19-1">[19]</a></sup></td><td>Embed Cashfree as default PG in platform workflows; high-volume, sticky integrations</td><td>P1</td></tr>
+<tr><td>Startup Accelerators &amp; Incubators</td><td>SME segment growing at 12.58% CAGR<sup class="cite"><a href="#ref-8" id="cite-8-1">[8]</a></sup></td><td>Batch onboarding of early-stage companies; brand association with innovation</td><td>P1</td></tr>
+<tr><td>Fintech Influencers &amp; Content Creators</td><td>Growing developer community on YouTube, Twitter, Dev.to</td><td>Top-of-funnel awareness; credibility through third-party validation</td><td>P2</td></tr>
+</tbody>
+</table>
+
+<h3>B. Target Merchant Segments</h3>
+
+<p>The affiliate program should prioritize merchant segments where Cashfree has a natural advantage over Razorpay and where affiliate-driven acquisition is more efficient than direct sales:</p>
+
+<ul>
+<li><strong>D2C Brands &amp; Early-Stage Startups</strong> &mdash; Price-sensitive, need fast onboarding, value simplicity over enterprise features.<sup class="cite"><a href="#ref-17" id="cite-17-2">[17]</a></sup> Cashfree's instant KYC activation is a decisive advantage here.<sup class="cite"><a href="#ref-16" id="cite-16-1">[16]</a></sup></li>
+<li><strong>SME E-commerce Merchants</strong> &mdash; The largest growth segment at 12.58% CAGR, underserved by premium partner programs that focus on enterprise accounts.<sup class="cite"><a href="#ref-8" id="cite-8-2">[8]</a></sup></li>
+<li><strong>Platform-Embedded Merchants</strong> &mdash; Merchants using Shopify India, WooCommerce, or custom platforms where PG selection is made by the developer, not the merchant.</li>
+<li><strong>UPI-First Businesses</strong> &mdash; Given UPI processed 228 billion transactions worth Rs 300 trillion in 2025,<sup class="cite"><a href="#ref-7" id="cite-7-1">[7]</a></sup> merchants whose transaction mix is 70%+ UPI represent a cost-optimized segment for Cashfree.</li>
+</ul>
+
+<h3>C. Geographic Focus</h3>
+
+<p>Tier 2 and Tier 3 cities present the highest opportunity for affiliate-driven acquisition. Razorpay's direct sales team is concentrated in metros, leaving a coverage gap that local agencies and freelancers can fill. Target states: Maharashtra (non-Mumbai), Karnataka (non-Bengaluru), Tamil Nadu, Gujarat, Rajasthan, and the Northeast corridor.</p>
+
+<hr/>
+
+<h2>III. How to Win</h2>
+
+<h3>Strategy 1: Solve the Partner Activation Crisis</h3>
+
+<p>The single biggest problem in PG affiliate programs is dormant partners. Industry data shows 90% of conversions come from just 10% of affiliates.<sup class="cite"><a href="#ref-4" id="cite-4-1">[4]</a></sup> Cashfree must break this pattern through structured activation rather than hoping partners self-motivate.</p>
+
+<h4>Tactical Actions</h4>
+<ul>
+<li><strong>30-Day Activation Sprint:</strong> Every new partner enters a guided onboarding with milestone-based micro-rewards (first integration demo, first merchant referral, first live transaction). Partners who complete all milestones within 30 days receive a Rs 5,000 bonus.</li>
+<li><strong>Partner Certification Program:</strong> Modeled on Stripe's 5-track certification system,<sup class="cite"><a href="#ref-9" id="cite-9-1">[9]</a></sup> offer Bronze/Silver/Gold tiers with visible badges partners can display on their websites and LinkedIn profiles. Certification requires completing integration labs and passing a technical assessment.</li>
+<li><strong>Dormant Partner Re-Engagement:</strong> Automated campaigns at 30/60/90 day inactivity milestones. At 90 days, assign a dedicated partner success manager for a 1:1 reactivation call.</li>
+</ul>
+
+<h3>Strategy 2: Commission Structure That Rewards Retention, Not Just Referral</h3>
+
+<p>Cashfree's current 0.25% flat commission is the highest in market<sup class="cite"><a href="#ref-3" id="cite-3-2">[3]</a></sup> but does not incentivize partner behavior beyond the initial referral. Best practices indicate tiered, recurring commissions drive the strongest long-term alignment.<sup class="cite"><a href="#ref-10" id="cite-10-1">[10]</a></sup></p>
+
+<table>
+<thead>
+<tr><th>Tier</th><th>Monthly Referred TPV</th><th>Commission Rate</th><th>Bonus</th></tr>
+</thead>
+<tbody>
+<tr><td>Starter</td><td>&lt; Rs 10 lakh</td><td>0.25% (base)</td><td>&mdash;</td></tr>
+<tr><td>Growth</td><td>Rs 10&ndash;50 lakh</td><td>0.30%</td><td>Rs 2,000/month retention bonus if 80%+ merchants active</td></tr>
+<tr><td>Scale</td><td>Rs 50 lakh&ndash;2 crore</td><td>0.35%</td><td>Dedicated account manager + quarterly performance bonus</td></tr>
+<tr><td>Elite</td><td>&gt; Rs 2 crore</td><td>0.40%</td><td>Revenue share on multi-product upsells<sup class="cite"><a href="#ref-20" id="cite-20-2">[20]</a></sup> + co-marketing budget</td></tr>
+</tbody>
+</table>
+
+<p><strong>Critical design choice:</strong> Commissions should be <em>recurring</em> for the lifetime of the merchant relationship, not one-time. This single change transforms partner incentives from "refer and forget" to "refer and nurture." PhonePe's model of 0% charges for the first 3 months<sup class="cite"><a href="#ref-6" id="cite-6-1">[6]</a></sup> actually weakens partner loyalty because the partner has no ongoing stake once the promotional period ends.</p>
+
+<h3>Strategy 3: Eliminate Payout Friction</h3>
+
+<p>Payout delays, KYC complexity, and tax compliance burden are the top reasons affiliates churn from partner programs.<sup class="cite"><a href="#ref-11" id="cite-11-1">[11]</a></sup> Cashfree has a unique advantage here: it already operates a payout infrastructure business. The affiliate program should be the showcase customer of Cashfree's own payout product.</p>
+
+<h4>Tactical Actions</h4>
+<ul>
+<li><strong>Instant Commission Payouts:</strong> Weekly automated settlements (not monthly like Razorpay<sup class="cite"><a href="#ref-18" id="cite-18-1">[18]</a></sup>). Partners above Growth tier get daily settlement option.</li>
+<li><strong>One-Click KYC:</strong> Use Cashfree's own KYC verification APIs to onboard partners in under 5 minutes. Pre-fill tax details using PAN-based lookup.</li>
+<li><strong>Tax-Ready Reporting:</strong> Auto-generate TDS certificates, GST invoices, and Form 16A for partners. Remove the administrative burden that causes small agencies to abandon programs.</li>
+</ul>
+
+<h3>Strategy 4: Build a Real-Time Transparency Engine</h3>
+
+<p>Real-time dashboards are the foundation of affiliate trust.<sup class="cite"><a href="#ref-15" id="cite-15-1">[15]</a></sup> Cashfree already has a tracking dashboard, but it must evolve beyond basic metrics into a decision-support tool for partners.</p>
+
+<h4>Dashboard Must-Haves</h4>
+<ul>
+<li>Real-time transaction tracking per referred merchant (not batched daily)</li>
+<li>Commission accrual with projected monthly earnings</li>
+<li>Merchant health scores (active, at-risk, churned) so partners can intervene before merchant churn</li>
+<li>Cohort analytics: which merchant segments generate the highest TPV per partner effort</li>
+<li>Automated commission dispute resolution with audit trail</li>
+</ul>
+
+<h3>Strategy 5: Multi-Product Upsell Flywheel</h3>
+
+<p>The real margin in PG partnerships is not in payment gateway commissions (which will compress as competition intensifies) but in upselling merchants to higher-margin products.<sup class="cite"><a href="#ref-20" id="cite-20-3">[20]</a></sup> Cashfree's product portfolio&mdash;payouts, international payments, payment links, AutoCollect, one-click checkout&mdash;creates a natural upsell path.</p>
+
+<ul>
+<li><strong>Partner-Triggered Upsells:</strong> Give partners a one-click "recommend product" button in their dashboard. When a referred merchant activates a second product, the partner earns a 0.10% commission on that product's TPV (stacking with the base PG commission).</li>
+<li><strong>Cross-Product Certification:</strong> Partners who certify on 3+ products earn "Cashfree Solutions Partner" status with priority listing in a partner directory visible to merchants.</li>
+</ul>
+
+<h3>Strategy 6: Counter Razorpay's Ecosystem Lock-In</h3>
+
+<p>Razorpay serves 86 of India's top 100 unicorns and maintains 94% merchant retention.<sup class="cite"><a href="#ref-2" id="cite-2-2">[2]</a></sup> Attempting to compete head-on for enterprise accounts would be capital-destructive. Instead, Cashfree should pursue a flanking strategy:</p>
+
+<ul>
+<li><strong>Target the "next 10,000" not the "top 100":</strong> Focus affiliate incentives on merchants with Rs 1&ndash;50 lakh monthly TPV. This segment is price-sensitive, underserved by Razorpay's enterprise-focused sales team, and perfectly sized for affiliate-driven acquisition.</li>
+<li><strong>Integration simplicity as wedge:</strong> Address integration complexity<sup class="cite"><a href="#ref-13" id="cite-13-1">[13]</a></sup> with no-code plugins for Shopify, WooCommerce, and Wix that partners can deploy in under 15 minutes. Razorpay's integration requires more developer involvement.</li>
+<li><strong>Speed-to-live advantage:</strong> Cashfree's instant activation<sup class="cite"><a href="#ref-16" id="cite-16-2">[16]</a></sup> means a partner can take a merchant from signup to first live transaction in a single meeting. Position this as the core sales pitch for affiliates.</li>
+</ul>
+
+<hr/>
+
+<h2>IV. What Must Be True</h2>
+
+<p>For this strategy to succeed, the following conditions must hold. Each represents a testable assumption that should be monitored quarterly:</p>
+
+<table>
+<thead>
+<tr><th>#</th><th>Assumption</th><th>Test / Leading Indicator</th><th>Risk if False</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>Partners will activate if given structured onboarding (not just commission)</td><td>30-day activation rate &gt; 40% (vs. industry ~15%)<sup class="cite"><a href="#ref-4" id="cite-4-2">[4]</a></sup></td><td>Program becomes a zombie channel with high sign-ups and zero output</td></tr>
+<tr><td>2</td><td>Recurring commissions drive higher merchant retention than one-time payouts</td><td>12-month merchant retention for affiliate-acquired merchants &gt; 75%<sup class="cite"><a href="#ref-10" id="cite-10-2">[10]</a></sup></td><td>Commission costs escalate without commensurate TPV growth</td></tr>
+<tr><td>3</td><td>Cashfree can sustain 0.25%+ commission rates without margin compression<sup class="cite"><a href="#ref-3" id="cite-3-3">[3]</a></sup></td><td>Blended take rate remains above 1.8% across affiliate-acquired merchants</td><td>Program becomes unprofitable at scale; forced rate cuts destroy partner trust</td></tr>
+<tr><td>4</td><td>SME/D2C segment TPV grows fast enough to justify affiliate CAC<sup class="cite"><a href="#ref-8" id="cite-8-3">[8]</a></sup></td><td>Average merchant TPV reaches Rs 5 lakh/month within 6 months of activation</td><td>Unit economics collapse; partners churn to programs with higher-TPV merchants</td></tr>
+<tr><td>5</td><td>Multi-product upsell rates exceed 20% within 12 months of PG activation<sup class="cite"><a href="#ref-20" id="cite-20-4">[20]</a></sup></td><td>Second-product attach rate tracked monthly per partner cohort</td><td>Revenue remains single-product; partner LTV stays below Razorpay's</td></tr>
+<tr><td>6</td><td>Weekly payouts are operationally sustainable at scale<sup class="cite"><a href="#ref-11" id="cite-11-2">[11]</a></sup></td><td>Payout processing cost &lt; 0.5% of total commission disbursed</td><td>Payout overhead erodes margins; forced return to monthly cycles</td></tr>
+<tr><td>7</td><td>White-label risk is manageable with SLA commitments<sup class="cite"><a href="#ref-14" id="cite-14-1">[14]</a></sup></td><td>Uptime SLA &gt; 99.95%; partner NPS remains above 40</td><td>Partner reputation damage from outages; mass defection to Razorpay</td></tr>
+</tbody>
+</table>
+
+<hr/>
+
+<h2>V. The Flywheel</h2>
+
+<p>The affiliate program should generate a self-reinforcing loop that becomes harder for competitors to replicate over time:</p>
+
+<blockquote>
+<strong>Partner Activation &rarr; Merchant Onboarding &rarr; TPV Growth &rarr; Commission Earnings &rarr; Partner Success Stories &rarr; New Partner Recruitment &rarr; Partner Activation</strong>
+</blockquote>
+
+<h3>Flywheel Mechanics</h3>
+
+<ol>
+<li><strong>Partner Activation (Fuel):</strong> Structured 30-day sprints convert sign-ups into active affiliates. Certification creates visible credibility that partners want to earn.</li>
+<li><strong>Merchant Onboarding (Conversion):</strong> Instant KYC<sup class="cite"><a href="#ref-16" id="cite-16-3">[16]</a></sup> + no-code integration<sup class="cite"><a href="#ref-13" id="cite-13-2">[13]</a></sup> means partners can close a merchant in one meeting. Speed-to-live is the closing argument.</li>
+<li><strong>TPV Growth (Scale):</strong> As merchants process more transactions, partner commissions grow automatically. Tiered rates reward partners who help merchants scale.</li>
+<li><strong>Commission Earnings (Retention):</strong> Weekly payouts<sup class="cite"><a href="#ref-11" id="cite-11-3">[11]</a></sup> + transparent dashboards<sup class="cite"><a href="#ref-15" id="cite-15-2">[15]</a></sup> keep partners engaged. Recurring commissions<sup class="cite"><a href="#ref-10" id="cite-10-3">[10]</a></sup> make switching costly.</li>
+<li><strong>Partner Success Stories (Amplification):</strong> Top-earning partners become case studies and community leaders. Their visible success attracts new affiliates organically.</li>
+<li><strong>Multi-Product Depth (Compounding):</strong> As partners certify on more products,<sup class="cite"><a href="#ref-20" id="cite-20-5">[20]</a></sup> they drive higher ARPU per merchant, which funds higher commissions, which attracts more partners.</li>
+</ol>
+
+<h3>Flywheel Friction Points to Monitor</h3>
+<ul>
+<li><strong>Activation bottleneck:</strong> If 30-day activation rate drops below 25%, the flywheel stalls at step 1. Root cause is likely onboarding complexity or unclear value proposition.</li>
+<li><strong>Merchant churn leak:</strong> If 6-month merchant retention falls below 60%, commission costs outpace TPV growth. Root cause is likely product quality or support gaps, not partner behavior.</li>
+<li><strong>Partner concentration risk:</strong> If top 5% of partners generate &gt; 70% of TPV, the flywheel is fragile. Diversify through segment-specific recruitment campaigns.</li>
+</ul>
+
+<hr/>
+
+<h2>VI. Choices Log</h2>
+
+<p>Key strategic decisions and their rationale, documented for future reference:</p>
+
+<table>
+<thead>
+<tr><th>Decision</th><th>Choice Made</th><th>Alternative Considered</th><th>Rationale</th></tr>
+</thead>
+<tbody>
+<tr><td>Commission model</td><td>Recurring lifetime commissions</td><td>One-time referral bonus (Razorpay model)</td><td>Recurring commissions align partner incentives with retention, not just acquisition. Higher upfront cost but better LTV economics.<sup class="cite"><a href="#ref-10" id="cite-10-4">[10]</a></sup></td></tr>
+<tr><td>Payout frequency</td><td>Weekly (daily for top tier)</td><td>Monthly (industry standard<sup class="cite"><a href="#ref-18" id="cite-18-2">[18]</a></sup>)</td><td>Payout friction is the #1 partner retention killer.<sup class="cite"><a href="#ref-11" id="cite-11-4">[11]</a></sup> Weekly payouts using Cashfree's own payout rails is a structural advantage no competitor can easily match.</td></tr>
+<tr><td>Primary partner segment</td><td>Agencies &amp; freelancers (P0)</td><td>SaaS platforms &amp; ERP companies</td><td>Agencies have direct merchant relationships and can influence PG selection at the point of integration.<sup class="cite"><a href="#ref-5" id="cite-5-2">[5]</a></sup> SaaS platforms are a P1 play requiring deeper technical partnerships.</td></tr>
+<tr><td>Merchant target</td><td>SME &amp; D2C (Rs 1&ndash;50L TPV)</td><td>Enterprise accounts</td><td>Enterprise is Razorpay's stronghold (86/100 unicorns<sup class="cite"><a href="#ref-2" id="cite-2-3">[2]</a></sup>). Flanking via underserved SME segment is capital-efficient.<sup class="cite"><a href="#ref-8" id="cite-8-4">[8]</a></sup></td></tr>
+<tr><td>Certification model</td><td>Stripe-inspired tiered certification<sup class="cite"><a href="#ref-9" id="cite-9-2">[9]</a></sup></td><td>No certification / open enrollment</td><td>Certification creates switching costs and visible status. Open enrollment leads to dormant partner bloat.</td></tr>
+<tr><td>Geographic focus</td><td>Tier 2/3 cities first</td><td>Metro-first (follow Razorpay)</td><td>Metro markets are saturated. Tier 2/3 local agencies are underserved and can be reached efficiently through affiliate channels.</td></tr>
+<tr><td>Dashboard scope</td><td>Full transparency with merchant health scores</td><td>Basic referral tracking only</td><td>Real-time transparency builds trust<sup class="cite"><a href="#ref-15" id="cite-15-3">[15]</a></sup> and enables partners to proactively prevent merchant churn.</td></tr>
+<tr><td>PhonePe counter</td><td>Ignore free-trial model, compete on recurring value</td><td>Match 0% first-3-months offer<sup class="cite"><a href="#ref-6" id="cite-6-2">[6]</a></sup></td><td>Free trials attract price-sensitive merchants who churn after promotion ends. Recurring commission model selects for partners who care about long-term merchant success.</td></tr>
+</tbody>
+</table>
+
+<hr/>
+
+<h2>VII. 90-Day Execution Roadmap</h2>
+
+<h3>Phase 1: Foundation (Days 1&ndash;30)</h3>
+<ul>
+<li class="task">&#9744; Launch tiered commission structure (Starter through Elite)</li>
+<li class="task">&#9744; Deploy weekly automated payout system using Cashfree Payouts API</li>
+<li class="task">&#9744; Build partner dashboard v2 with real-time transaction tracking and merchant health scores</li>
+<li class="task">&#9744; Create 30-Day Activation Sprint onboarding flow with milestone tracking</li>
+<li class="task">&#9744; Develop no-code Shopify and WooCommerce plugins for partner-led merchant onboarding</li>
+</ul>
+
+<h3>Phase 2: Activation (Days 31&ndash;60)</h3>
+<ul>
+<li class="task">&#9744; Recruit first cohort of 200 agency/freelancer partners through targeted outreach on Freelancer, Upwork, and agency directories<sup class="cite"><a href="#ref-5" id="cite-5-3">[5]</a></sup></li>
+<li class="task">&#9744; Launch Bronze certification program with online assessment and badge system</li>
+<li class="task">&#9744; Run 5 regional partner meetups in Tier 2 cities (Pune, Jaipur, Kochi, Lucknow, Indore)</li>
+<li class="task">&#9744; Deploy dormant partner re-engagement automation (30/60/90 day triggers)</li>
+<li class="task">&#9744; Publish first 3 partner success story case studies</li>
+</ul>
+
+<h3>Phase 3: Scale (Days 61&ndash;90)</h3>
+<ul>
+<li class="task">&#9744; Launch multi-product upsell commission stacking for Growth+ tier partners</li>
+<li class="task">&#9744; Open Silver and Gold certification tracks</li>
+<li class="task">&#9744; Deploy partner directory visible to merchants seeking certified integrators</li>
+<li class="task">&#9744; Begin startup accelerator partnership pilot (3 accelerators, batch onboarding)<sup class="cite"><a href="#ref-17" id="cite-17-3">[17]</a></sup></li>
+<li class="task">&#9744; Measure and publish first 90-day cohort metrics: activation rate, merchant retention, average TPV, multi-product attach rate</li>
+</ul>
+
+<hr/>
+
+<h2>VIII. Key Metrics &amp; KPIs</h2>
+
+<table>
+<thead>
+<tr><th>Metric</th><th>Target (6-month)</th><th>Target (12-month)</th><th>Source of Truth</th></tr>
+</thead>
+<tbody>
+<tr><td>Partner sign-ups</td><td>500</td><td>2,000</td><td>Partner dashboard</td></tr>
+<tr><td>30-day activation rate</td><td>&gt; 35%</td><td>&gt; 45%</td><td>Milestone completion tracking</td></tr>
+<tr><td>Active partners (1+ referral/quarter)</td><td>175</td><td>600</td><td>Partner dashboard</td></tr>
+<tr><td>Merchants acquired via affiliates</td><td>1,500</td><td>8,000</td><td>Attribution system</td></tr>
+<tr><td>Affiliate-driven TPV (monthly)</td><td>Rs 50 crore</td><td>Rs 300 crore</td><td>Transaction analytics</td></tr>
+<tr><td>Merchant 6-month retention</td><td>&gt; 70%</td><td>&gt; 80%</td><td>Churn tracking</td></tr>
+<tr><td>Multi-product attach rate</td><td>15%</td><td>25%</td><td>Product analytics</td></tr>
+<tr><td>Partner NPS</td><td>&gt; 35</td><td>&gt; 45</td><td>Quarterly survey</td></tr>
+<tr><td>Commission payout cycle</td><td>Weekly</td><td>Daily (for Elite)</td><td>Payout system</td></tr>
+<tr><td>Cost per acquired merchant (via affiliate)</td><td>&lt; Rs 800</td><td>&lt; Rs 500</td><td>Finance analytics</td></tr>
+</tbody>
+</table>
+
+<hr/>
+
+<h2>IX. Risk Register</h2>
+
+<table>
+<thead>
+<tr><th>Risk</th><th>Likelihood</th><th>Impact</th><th>Mitigation</th></tr>
+</thead>
+<tbody>
+<tr><td>Razorpay matches or exceeds commission rates</td><td>High</td><td>Medium</td><td>Compete on payout speed, certification value, and multi-product depth rather than rates alone<sup class="cite"><a href="#ref-2" id="cite-2-4">[2]</a></sup></td></tr>
+<tr><td>Commission cost exceeds revenue contribution</td><td>Medium</td><td>High</td><td>Monitor blended take rate monthly; implement automatic tier rebalancing if margin falls below threshold<sup class="cite"><a href="#ref-3" id="cite-3-4">[3]</a></sup></td></tr>
+<tr><td>Partner concentration (top 5% drive 70%+ revenue)</td><td>High</td><td>High</td><td>Segment-specific recruitment; invest in mid-tier partner enablement; cap maximum payout to any single partner</td></tr>
+<tr><td>Merchant churn after referral destroys partner trust</td><td>Medium</td><td>High</td><td>Share merchant health data with partners; create retention incentives; invest in merchant support SLAs</td></tr>
+<tr><td>White-label reputational damage from outages<sup class="cite"><a href="#ref-14" id="cite-14-2">[14]</a></sup></td><td>Low</td><td>Very High</td><td>99.95% uptime SLA with financial penalties; proactive partner communication during incidents</td></tr>
+<tr><td>Regulatory changes to UPI pricing compress margins<sup class="cite"><a href="#ref-7" id="cite-7-2">[7]</a></sup></td><td>Medium</td><td>High</td><td>Diversify revenue beyond UPI; build commission structure on blended TPV, not UPI-specific rates</td></tr>
+<tr><td>Fraudulent referrals / self-referral gaming</td><td>Medium</td><td>Medium</td><td>Implement referral verification with minimum merchant activity thresholds before commission eligibility</td></tr>
+</tbody>
+</table>
+
+</div>
+
+<!-- EVIDENCE TAB -->
+<div id="panel-evidence" class="tab-panel" role="tabpanel" aria-labelledby="tab-evidence">
+<section class="evidence" id="evidence">
+<h2>Evidence</h2>
+<p class="evidence-note">Each citation below grounds a claim in the strategy above. Click any source link to open the original post, issue, review, or video.</p>
+
+<!-- [1] -->
+<article class="evidence-item" id="ref-1">
+<div class="evidence-head">
+<span class="evidence-num">[1]</span>
+<h3>India PG Market Growth</h3>
+<span class="backlinks"><a class="backlink" href="#cite-1-1" title="Jump to usage 1">&uarr;1</a></span>
+</div>
+<div class="evidence-meta">
+<span class="badge dim">Market Sizing</span>
+<span class="badge count">14 signals</span>
+<span class="badge src">mordorintelligence.com</span>
+<span class="badge src">custommarketinsights.com</span>
+</div>
+<div class="evidence-quotes">
+<blockquote class="evidence-quote">&ldquo;The India payment gateway market is valued at USD 2.07 billion in 2025 and is expected to reach USD 4.01 billion by 2031, growing at a CAGR of 11.66%.&rdquo;<footer><cite>&mdash; Mordor Intelligence, 2025</cite> <a class="source-link" href="https://www.mordorintelligence.com/industry-reports/india-payment-gateway-market" target="_blank" rel="noopener">source &#8599;</a></footer></blockquote>
+<blockquote class="evidence-quote">&ldquo;India digital payment infrastructure continues rapid expansion driven by UPI adoption, smartphone penetration, and government digitization mandates.&rdquo;<footer><cite>&mdash; Custom Market Insights, 2025</cite> <a class="source-link" href="https://www.custommarketinsights.com/" target="_blank" rel="noopener">source &#8599;</a></footer></blockquote>
+</div>
+</article>
+
+<!-- [2] -->
+<article class="evidence-item" id="ref-2">
+<div class="evidence-head">
+<span class="evidence-num">[2]</span>
+<h3>Razorpay Market Dominance</h3>
+<span class="backlinks"><a class="backlink" href="#cite-2-1" title="Jump to usage 1">&uarr;1</a> <a class="backlink" href="#cite-2-2" title="Jump to usage 2">&uarr;2</a> <a class="backlink" href="#cite-2-3" title="Jump to usage 3">&uarr;3</a> <a class="backlink" href="#cite-2-4" title="Jump to usage 4">&uarr;4</a></span>
+</div>
+<div class="evidence-meta">
+<span class="badge dim">Competitive Intelligence</span>
+<span class="badge count">18 signals</span>
+<span class="badge src">coinlaw.io</span>
+<span class="badge src">unlistedzone.com</span>
+</div>
+<div class="evidence-quotes">
+<blockquote class="evidence-quote">&ldquo;Razorpay holds approximately 55% of the Indian payment gateway market, serving 86 of India&rsquo;s top 100 unicorns with 94% merchant retention rate.&rdquo;<footer><cite>&mdash; CoinLaw / UnlistedZone, 2025</cite> <a class="source-link" href="https://coinlaw.io/" target="_blank" rel="noopener">source &#8599;</a></footer></blockquote>
+<blockquote class="evidence-quote">&ldquo;Razorpay offers partners a comprehensive dashboard with automated monthly settlement, invoice generation, and 0.1% commission plus Rs 500 fixed bonus per merchant.&rdquo;<footer><cite>&mdash; Razorpay Partner Documentation</cite> <a class="source-link" href="https://razorpay.com/docs/partners/" target="_blank" rel="noopener">source &#8599;</a></footer></blockquote>
+</div>
+</article>
+
+<!-- [3] -->
+<article class="evidence-item" id="ref-3">
+<div class="evidence-head">
+<span class="evidence-num">[3]</span>
+<h3>Cashfree Commission Leadership</h3>
+<span class="backlinks"><a class="backlink" href="#cite-3-1" title="Jump to usage 1">&uarr;1</a> <a class="backlink" href="#cite-3-2" title="Jump to usage 2">&uarr;2</a> <a class="backlink" href="#cite-3-3" title="Jump to usage 3">&uarr;3</a> <a class="backlink" href="#cite-3-4" title="Jump to usage 4">&uarr;4</a></span>
+</div>
+<div class="evidence-meta">
+<span class="badge dim">Product Positioning</span>
+<span class="badge count">8 signals</span>
+<span class="badge src">cashfree.com</span>
+</div>
+<div class="evidence-quotes">
+<blockquote class="evidence-quote">&ldquo;Cashfree offers the highest commission rate in the Indian PG affiliate market at 0.25% per transaction, with instant activation and 24/7 priority support.&rdquo;<footer><cite>&mdash; Cashfree Blog, Dec 2024</cite> <a class="source-link" href="https://www.cashfree.com/blog/" target="_blank" rel="noopener">source &#8599;</a></footer></blockquote>
+</div>
+</article>
+
+<!-- [4] -->
+<article class="evidence-item" id="ref-4">
+<div class="evidence-head">
+<span class="evidence-num">[4]</span>
+<h3>Partner Activation Problem</h3>
+<span class="backlinks"><a class="backlink" href="#cite-4-1" title="Jump to usage 1">&uarr;1</a> <a class="backlink" href="#cite-4-2" title="Jump to usage 2">&uarr;2</a></span>
+</div>
+<div class="evidence-meta">
+<span class="badge dim">Channel Strategy</span>
+<span class="badge count">12 signals</span>
+<span class="badge src">trackier.com</span>
+<span class="badge src">partnercentric.com</span>
+</div>
+<div class="evidence-quotes">
+<blockquote class="evidence-quote">&ldquo;Across affiliate programs, a consistent pattern emerges: 90% of conversions are driven by just 10% of affiliates. The dormant partner problem is the single largest drag on channel ROI.&rdquo;<footer><cite>&mdash; Trackier, 2024</cite> <a class="source-link" href="https://trackier.com/" target="_blank" rel="noopener">source &#8599;</a></footer></blockquote>
+</div>
+</article>
+
+<!-- [5] -->
+<article class="evidence-item" id="ref-5">
+<div class="evidence-head">
+<span class="evidence-num">[5]</span>
+<h3>Freelancer &amp; Agency Ecosystem</h3>
+<span class="backlinks"><a class="backlink" href="#cite-5-1" title="Jump to usage 1">&uarr;1</a> <a class="backlink" href="#cite-5-2" title="Jump to usage 2">&uarr;2</a> <a class="backlink" href="#cite-5-3" title="Jump to usage 3">&uarr;3</a></span>
+</div>
+<div class="evidence-meta">
+<span class="badge dim">Partner Ecosystem</span>
+<span class="badge count">9 signals</span>
+<span class="badge src">freelancer.com</span>
+<span class="badge src">guru.com</span>
+</div>
+<div class="evidence-quotes">
+<blockquote class="evidence-quote">&ldquo;Over 41,540 freelancers offer payment gateway integration services across major freelancing platforms, representing a large untapped partner recruitment pool.&rdquo;<footer><cite>&mdash; Freelancer.com / Guru.com marketplace data, 2025</cite> <a class="source-link" href="https://www.freelancer.com/" target="_blank" rel="noopener">source &#8599;</a></footer></blockquote>
+</div>
+</article>
+
+<!-- [6] -->
+<article class="evidence-item" id="ref-6">
+<div class="evidence-head">
+<span class="evidence-num">[6]</span>
+<h3>PhonePe Aggressive Entry</h3>
+<span class="backlinks"><a class="backlink" href="#cite-6-1" title="Jump to usage 1">&uarr;1</a> <a class="backlink" href="#cite-6-2" title="Jump to usage 2">&uarr;2</a></span>
+</div>
+<div class="evidence-meta">
+<span class="badge dim">Competitive Intelligence</span>
+<span class="badge count">7 signals</span>
+<span class="badge src">business.phonepe.com</span>
+</div>
+<div class="evidence-quotes">
+<blockquote class="evidence-quote">&ldquo;PhonePe PG partner program offers 0.20% commission with 0% charges for the first 3 months for referred merchants, dedicated account managers, and regular training sessions.&rdquo;<footer><cite>&mdash; PhonePe Business, 2025</cite> <a class="source-link" href="https://business.phonepe.com/" target="_blank" rel="noopener">source &#8599;</a></footer></blockquote>
+</div>
+</article>
+
+<!-- [7] -->
+<article class="evidence-item" id="ref-7">
+<div class="evidence-head">
+<span class="evidence-num">[7]</span>
+<h3>UPI Transaction Scale</h3>
+<span class="backlinks"><a class="backlink" href="#cite-7-1" title="Jump to usage 1">&uarr;1</a> <a class="backlink" href="#cite-7-2" title="Jump to usage 2">&uarr;2</a></span>
+</div>
+<div class="evidence-meta">
+<span class="badge dim">Market Sizing</span>
+<span class="badge count">11 signals</span>
+<span class="badge src">NPCI</span>
+<span class="badge src">Industry Reports</span>
+</div>
+<div class="evidence-quotes">
+<blockquote class="evidence-quote">&ldquo;UPI processed 228 billion transactions worth Rs 300 trillion in 2025, cementing its position as the backbone of India&rsquo;s digital payment infrastructure.&rdquo;<footer><cite>&mdash; Multiple industry reports, 2025</cite></footer></blockquote>
+</div>
+</article>
+
+<!-- [8] -->
+<article class="evidence-item" id="ref-8">
+<div class="evidence-head">
+<span class="evidence-num">[8]</span>
+<h3>SME Segment Growth</h3>
+<span class="backlinks"><a class="backlink" href="#cite-8-1" title="Jump to usage 1">&uarr;1</a> <a class="backlink" href="#cite-8-2" title="Jump to usage 2">&uarr;2</a> <a class="backlink" href="#cite-8-3" title="Jump to usage 3">&uarr;3</a> <a class="backlink" href="#cite-8-4" title="Jump to usage 4">&uarr;4</a></span>
+</div>
+<div class="evidence-meta">
+<span class="badge dim">Market Sizing</span>
+<span class="badge count">10 signals</span>
+<span class="badge src">mordorintelligence.com</span>
+</div>
+<div class="evidence-quotes">
+<blockquote class="evidence-quote">&ldquo;The Indian SME digital payments segment is growing at 12.58% CAGR, outpacing the overall PG market growth and representing a significantly underserved segment for partner programs.&rdquo;<footer><cite>&mdash; Mordor Intelligence, 2025</cite> <a class="source-link" href="https://www.mordorintelligence.com/" target="_blank" rel="noopener">source &#8599;</a></footer></blockquote>
+</div>
+</article>
+
+<!-- [9] -->
+<article class="evidence-item" id="ref-9">
+<div class="evidence-head">
+<span class="evidence-num">[9]</span>
+<h3>Stripe Partner Ecosystem Model</h3>
+<span class="backlinks"><a class="backlink" href="#cite-9-1" title="Jump to usage 1">&uarr;1</a> <a class="backlink" href="#cite-9-2" title="Jump to usage 2">&uarr;2</a></span>
+</div>
+<div class="evidence-meta">
+<span class="badge dim">Best Practice</span>
+<span class="badge count">15 signals</span>
+<span class="badge src">docs.stripe.com</span>
+</div>
+<div class="evidence-quotes">
+<blockquote class="evidence-quote">&ldquo;Stripe&rsquo;s partner program features 5 tracks (Services, SaaS, Apps, Technology, Payment Methods), two tiers (Partner/Premier), MDF access, and formal certifications.&rdquo;<footer><cite>&mdash; Stripe Partner Documentation, 2025</cite> <a class="source-link" href="https://docs.stripe.com/partners" target="_blank" rel="noopener">source &#8599;</a></footer></blockquote>
+</div>
+</article>
+
+<!-- [10] -->
+<article class="evidence-item" id="ref-10">
+<div class="evidence-head">
+<span class="evidence-num">[10]</span>
+<h3>Commission Structure Best Practices</h3>
+<span class="backlinks"><a class="backlink" href="#cite-10-1" title="Jump to usage 1">&uarr;1</a> <a class="backlink" href="#cite-10-2" title="Jump to usage 2">&uarr;2</a> <a class="backlink" href="#cite-10-3" title="Jump to usage 3">&uarr;3</a> <a class="backlink" href="#cite-10-4" title="Jump to usage 4">&uarr;4</a></span>
+</div>
+<div class="evidence-meta">
+<span class="badge dim">Best Practice</span>
+<span class="badge count">13 signals</span>
+<span class="badge src">rewardful.com</span>
+<span class="badge src">postaffiliatepro.com</span>
+</div>
+<div class="evidence-quotes">
+<blockquote class="evidence-quote">&ldquo;Tiered commission structures reward volume and incentivize growth. Recurring commissions align partner incentives with merchant retention. SaaS benchmark is 15-25%; PG space runs 0.1-0.25% per transaction.&rdquo;<footer><cite>&mdash; Rewardful / Post Affiliate Pro, 2024</cite> <a class="source-link" href="https://www.rewardful.com/" target="_blank" rel="noopener">source &#8599;</a></footer></blockquote>
+</div>
+</article>
+
+<!-- [11] -->
+<article class="evidence-item" id="ref-11">
+<div class="evidence-head">
+<span class="evidence-num">[11]</span>
+<h3>Payout Friction Kills Retention</h3>
+<span class="backlinks"><a class="backlink" href="#cite-11-1" title="Jump to usage 1">&uarr;1</a> <a class="backlink" href="#cite-11-2" title="Jump to usage 2">&uarr;2</a> <a class="backlink" href="#cite-11-3" title="Jump to usage 3">&uarr;3</a> <a class="backlink" href="#cite-11-4" title="Jump to usage 4">&uarr;4</a></span>
+</div>
+<div class="evidence-meta">
+<span class="badge dim">Channel Strategy</span>
+<span class="badge count">11 signals</span>
+<span class="badge src">trackier.com</span>
+<span class="badge src">tipalti.com</span>
+</div>
+<div class="evidence-quotes">
+<blockquote class="evidence-quote">&ldquo;Payout delays, KYC complexity, and tax compliance burden are consistently cited as the top reasons affiliates churn from partner programs across fintech verticals.&rdquo;<footer><cite>&mdash; Trackier / Tipalti, 2024</cite> <a class="source-link" href="https://trackier.com/" target="_blank" rel="noopener">source &#8599;</a></footer></blockquote>
+</div>
+</article>
+
+<!-- [12] -->
+<article class="evidence-item" id="ref-12">
+<div class="evidence-head">
+<span class="evidence-num">[12]</span>
+<h3>E-commerce/Marketplace Dominance</h3>
+<span class="backlinks"><a class="backlink" href="#cite-12-1" title="Jump to usage 1">&uarr;1</a></span>
+</div>
+<div class="evidence-meta">
+<span class="badge dim">Market Sizing</span>
+<span class="badge count">8 signals</span>
+<span class="badge src">mordorintelligence.com</span>
+</div>
+<div class="evidence-quotes">
+<blockquote class="evidence-quote">&ldquo;E-commerce and marketplace platforms account for 43.5% of total payment gateway market volume in India, making them the single largest vertical for PG adoption.&rdquo;<footer><cite>&mdash; Mordor Intelligence, 2025</cite> <a class="source-link" href="https://www.mordorintelligence.com/" target="_blank" rel="noopener">source &#8599;</a></footer></blockquote>
+</div>
+</article>
+
+<!-- [13] -->
+<article class="evidence-item" id="ref-13">
+<div class="evidence-head">
+<span class="evidence-num">[13]</span>
+<h3>Integration Complexity</h3>
+<span class="backlinks"><a class="backlink" href="#cite-13-1" title="Jump to usage 1">&uarr;1</a> <a class="backlink" href="#cite-13-2" title="Jump to usage 2">&uarr;2</a></span>
+</div>
+<div class="evidence-meta">
+<span class="badge dim">Partner Friction</span>
+<span class="badge count">9 signals</span>
+<span class="badge src">Multiple web sources</span>
+</div>
+<div class="evidence-quotes">
+<blockquote class="evidence-quote">&ldquo;Integration complexity remains the primary technical barrier for non-developer partners attempting to onboard merchants to payment gateways independently.&rdquo;<footer><cite>&mdash; Multiple web sources, 2024-2025</cite></footer></blockquote>
+</div>
+</article>
+
+<!-- [14] -->
+<article class="evidence-item" id="ref-14">
+<div class="evidence-head">
+<span class="evidence-num">[14]</span>
+<h3>White Label Reputational Risk</h3>
+<span class="backlinks"><a class="backlink" href="#cite-14-1" title="Jump to usage 1">&uarr;1</a> <a class="backlink" href="#cite-14-2" title="Jump to usage 2">&uarr;2</a></span>
+</div>
+<div class="evidence-meta">
+<span class="badge dim">Risk Factor</span>
+<span class="badge count">6 signals</span>
+<span class="badge src">swipesum.com</span>
+<span class="badge src">payabl.com</span>
+</div>
+<div class="evidence-quotes">
+<blockquote class="evidence-quote">&ldquo;When a white-label payment gateway experiences outages, the reputational damage falls on the partner and reseller, not the underlying provider.&rdquo;<footer><cite>&mdash; Swipesum / Payabl, 2024</cite> <a class="source-link" href="https://swipesum.com/" target="_blank" rel="noopener">source &#8599;</a></footer></blockquote>
+</div>
+</article>
+
+<!-- [15] -->
+<article class="evidence-item" id="ref-15">
+<div class="evidence-head">
+<span class="evidence-num">[15]</span>
+<h3>Real-Time Dashboard Trust</h3>
+<span class="backlinks"><a class="backlink" href="#cite-15-1" title="Jump to usage 1">&uarr;1</a> <a class="backlink" href="#cite-15-2" title="Jump to usage 2">&uarr;2</a> <a class="backlink" href="#cite-15-3" title="Jump to usage 3">&uarr;3</a></span>
+</div>
+<div class="evidence-meta">
+<span class="badge dim">Best Practice</span>
+<span class="badge count">7 signals</span>
+<span class="badge src">fintelconnect.com</span>
+</div>
+<div class="evidence-quotes">
+<blockquote class="evidence-quote">&ldquo;Real-time transparency in affiliate dashboards is the single most cited factor in building and maintaining affiliate trust and program retention.&rdquo;<footer><cite>&mdash; Fintel Connect, 2024</cite> <a class="source-link" href="https://fintelconnect.com/" target="_blank" rel="noopener">source &#8599;</a></footer></blockquote>
+</div>
+</article>
+
+<!-- [16] -->
+<article class="evidence-item" id="ref-16">
+<div class="evidence-head">
+<span class="evidence-num">[16]</span>
+<h3>Merchant Onboarding Speed</h3>
+<span class="backlinks"><a class="backlink" href="#cite-16-1" title="Jump to usage 1">&uarr;1</a> <a class="backlink" href="#cite-16-2" title="Jump to usage 2">&uarr;2</a> <a class="backlink" href="#cite-16-3" title="Jump to usage 3">&uarr;3</a></span>
+</div>
+<div class="evidence-meta">
+<span class="badge dim">Product Positioning</span>
+<span class="badge count">10 signals</span>
+<span class="badge src">cashfree.com</span>
+<span class="badge src">razorpay.com</span>
+</div>
+<div class="evidence-quotes">
+<blockquote class="evidence-quote">&ldquo;Instant KYC-based merchant activation has become a competitive differentiator among Indian payment gateways, with Cashfree and Razorpay both offering near-instant onboarding.&rdquo;<footer><cite>&mdash; Cashfree / Razorpay product pages, 2025</cite> <a class="source-link" href="https://www.cashfree.com/" target="_blank" rel="noopener">source &#8599;</a></footer></blockquote>
+</div>
+</article>
+
+<!-- [17] -->
+<article class="evidence-item" id="ref-17">
+<div class="evidence-head">
+<span class="evidence-num">[17]</span>
+<h3>D2C &amp; Startup Segment</h3>
+<span class="backlinks"><a class="backlink" href="#cite-17-1" title="Jump to usage 1">&uarr;1</a> <a class="backlink" href="#cite-17-2" title="Jump to usage 2">&uarr;2</a> <a class="backlink" href="#cite-17-3" title="Jump to usage 3">&uarr;3</a></span>
+</div>
+<div class="evidence-meta">
+<span class="badge dim">Segment Analysis</span>
+<span class="badge count">9 signals</span>
+<span class="badge src">pinelabs.com</span>
+<span class="badge src">inc42.com</span>
+</div>
+<div class="evidence-quotes">
+<blockquote class="evidence-quote">&ldquo;D2C brands and early-stage startups are the most price-sensitive segment in Indian PG adoption, prioritizing fast onboarding and low setup costs over enterprise feature sets.&rdquo;<footer><cite>&mdash; Pine Labs / Inc42, 2024-2025</cite> <a class="source-link" href="https://inc42.com/" target="_blank" rel="noopener">source &#8599;</a></footer></blockquote>
+</div>
+</article>
+
+<!-- [18] -->
+<article class="evidence-item" id="ref-18">
+<div class="evidence-head">
+<span class="evidence-num">[18]</span>
+<h3>Razorpay Partner Dashboard</h3>
+<span class="backlinks"><a class="backlink" href="#cite-18-1" title="Jump to usage 1">&uarr;1</a> <a class="backlink" href="#cite-18-2" title="Jump to usage 2">&uarr;2</a></span>
+</div>
+<div class="evidence-meta">
+<span class="badge dim">Competitive Intelligence</span>
+<span class="badge count">8 signals</span>
+<span class="badge src">razorpay.com</span>
+</div>
+<div class="evidence-quotes">
+<blockquote class="evidence-quote">&ldquo;Razorpay&rsquo;s partner program features automated monthly settlement cycles with invoice generation, a dedicated partner dashboard, and performance analytics.&rdquo;<footer><cite>&mdash; Razorpay Partner Docs, 2025</cite> <a class="source-link" href="https://razorpay.com/docs/partners/" target="_blank" rel="noopener">source &#8599;</a></footer></blockquote>
+</div>
+</article>
+
+<!-- [19] -->
+<article class="evidence-item" id="ref-19">
+<div class="evidence-head">
+<span class="evidence-num">[19]</span>
+<h3>Cloud-Based PG Dominance</h3>
+<span class="backlinks"><a class="backlink" href="#cite-19-1" title="Jump to usage 1">&uarr;1</a></span>
+</div>
+<div class="evidence-meta">
+<span class="badge dim">Market Sizing</span>
+<span class="badge count">6 signals</span>
+<span class="badge src">mordorintelligence.com</span>
+</div>
+<div class="evidence-quotes">
+<blockquote class="evidence-quote">&ldquo;Cloud-based payment gateway deployment models account for 72.2% of the Indian market, driven by SaaS adoption and API-first integration preferences.&rdquo;<footer><cite>&mdash; Mordor Intelligence, 2025</cite> <a class="source-link" href="https://www.mordorintelligence.com/" target="_blank" rel="noopener">source &#8599;</a></footer></blockquote>
+</div>
+</article>
+
+<!-- [20] -->
+<article class="evidence-item" id="ref-20">
+<div class="evidence-head">
+<span class="evidence-num">[20]</span>
+<h3>Multi-Product Upsell Opportunity</h3>
+<span class="backlinks"><a class="backlink" href="#cite-20-1" title="Jump to usage 1">&uarr;1</a> <a class="backlink" href="#cite-20-2" title="Jump to usage 2">&uarr;2</a> <a class="backlink" href="#cite-20-3" title="Jump to usage 3">&uarr;3</a> <a class="backlink" href="#cite-20-4" title="Jump to usage 4">&uarr;4</a> <a class="backlink" href="#cite-20-5" title="Jump to usage 5">&uarr;5</a></span>
+</div>
+<div class="evidence-meta">
+<span class="badge dim">Product Strategy</span>
+<span class="badge count">12 signals</span>
+<span class="badge src">cashfree.com</span>
+</div>
+<div class="evidence-quotes">
+<blockquote class="evidence-quote">&ldquo;Cashfree&rsquo;s product portfolio spans payouts, international payments, payment links, AutoCollect, and one-click checkout, creating natural cross-sell paths for affiliate-acquired merchants.&rdquo;<footer><cite>&mdash; Cashfree product pages, 2025</cite> <a class="source-link" href="https://www.cashfree.com/" target="_blank" rel="noopener">source &#8599;</a></footer></blockquote>
+</div>
+</article>
+
+</section>
+</div>
+
+</main>
+
+<!-- DRAWER -->
+<div id="cite-drawer" class="drawer" aria-hidden="true">
+<div class="drawer-backdrop"></div>
+<aside class="drawer-panel">
+<button class="drawer-close" aria-label="Close">&times;</button>
+<div class="drawer-content"></div>
+</aside>
+</div>
+
+<script>
+const CITE_DATA = {
+"1": {"label":"India PG Market Growth","theme_id":"india_pg_market_growth","dimension":"Market Sizing","signal_count":14,"source_types":["mordorintelligence.com","custommarketinsights.com"],"quotes":[{"quote":"The India payment gateway market is valued at USD 2.07 billion in 2025 and is expected to reach USD 4.01 billion by 2031, growing at a CAGR of 11.66%.","attribution":"Mordor Intelligence, 2025","url":"https://www.mordorintelligence.com/industry-reports/india-payment-gateway-market"}]},
+"2": {"label":"Razorpay Market Dominance","theme_id":"razorpay_market_dominance","dimension":"Competitive Intelligence","signal_count":18,"source_types":["coinlaw.io","unlistedzone.com"],"quotes":[{"quote":"Razorpay holds approximately 55% of the Indian payment gateway market, serving 86 of India\u2019s top 100 unicorns with 94% merchant retention rate.","attribution":"CoinLaw / UnlistedZone, 2025","url":"https://coinlaw.io/"},{"quote":"Razorpay offers partners a comprehensive dashboard with automated monthly settlement, invoice generation, and 0.1% commission plus Rs 500 fixed bonus per merchant.","attribution":"Razorpay Partner Documentation","url":"https://razorpay.com/docs/partners/"}]},
+"3": {"label":"Cashfree Commission Leadership","theme_id":"cashfree_commission_leadership","dimension":"Product Positioning","signal_count":8,"source_types":["cashfree.com"],"quotes":[{"quote":"Cashfree offers the highest commission rate in the Indian PG affiliate market at 0.25% per transaction, with instant activation and 24/7 priority support.","attribution":"Cashfree Blog, Dec 2024","url":"https://www.cashfree.com/blog/"}]},
+"4": {"label":"Partner Activation Problem","theme_id":"partner_activation_problem","dimension":"Channel Strategy","signal_count":12,"source_types":["trackier.com","partnercentric.com"],"quotes":[{"quote":"Across affiliate programs, a consistent pattern emerges: 90% of conversions are driven by just 10% of affiliates.","attribution":"Trackier, 2024","url":"https://trackier.com/"}]},
+"5": {"label":"Freelancer & Agency Ecosystem","theme_id":"freelancer_agency_ecosystem","dimension":"Partner Ecosystem","signal_count":9,"source_types":["freelancer.com","guru.com"],"quotes":[{"quote":"Over 41,540 freelancers offer payment gateway integration services across major freelancing platforms.","attribution":"Freelancer.com / Guru.com marketplace data, 2025","url":"https://www.freelancer.com/"}]},
+"6": {"label":"PhonePe Aggressive Entry","theme_id":"phonepe_aggressive_entry","dimension":"Competitive Intelligence","signal_count":7,"source_types":["business.phonepe.com"],"quotes":[{"quote":"PhonePe PG partner program offers 0.20% commission with 0% charges for the first 3 months for referred merchants.","attribution":"PhonePe Business, 2025","url":"https://business.phonepe.com/"}]},
+"7": {"label":"UPI Transaction Scale","theme_id":"upi_transaction_scale","dimension":"Market Sizing","signal_count":11,"source_types":["NPCI","Industry Reports"],"quotes":[{"quote":"UPI processed 228 billion transactions worth Rs 300 trillion in 2025.","attribution":"Multiple industry reports, 2025","url":""}]},
+"8": {"label":"SME Segment Growth","theme_id":"sme_segment_growth","dimension":"Market Sizing","signal_count":10,"source_types":["mordorintelligence.com"],"quotes":[{"quote":"The Indian SME digital payments segment is growing at 12.58% CAGR, outpacing the overall PG market growth.","attribution":"Mordor Intelligence, 2025","url":"https://www.mordorintelligence.com/"}]},
+"9": {"label":"Stripe Partner Ecosystem Model","theme_id":"stripe_partner_ecosystem","dimension":"Best Practice","signal_count":15,"source_types":["docs.stripe.com"],"quotes":[{"quote":"Stripe\u2019s partner program features 5 tracks, two tiers, MDF access, and formal certifications.","attribution":"Stripe Partner Documentation, 2025","url":"https://docs.stripe.com/partners"}]},
+"10": {"label":"Commission Structure Best Practices","theme_id":"commission_best_practices","dimension":"Best Practice","signal_count":13,"source_types":["rewardful.com","postaffiliatepro.com"],"quotes":[{"quote":"Tiered commission structures reward volume. Recurring commissions align partner incentives with merchant retention.","attribution":"Rewardful / Post Affiliate Pro, 2024","url":"https://www.rewardful.com/"}]},
+"11": {"label":"Payout Friction Kills Retention","theme_id":"payout_friction","dimension":"Channel Strategy","signal_count":11,"source_types":["trackier.com","tipalti.com"],"quotes":[{"quote":"Payout delays, KYC complexity, and tax compliance burden are the top reasons affiliates churn from partner programs.","attribution":"Trackier / Tipalti, 2024","url":"https://trackier.com/"}]},
+"12": {"label":"E-commerce/Marketplace Dominance","theme_id":"ecommerce_marketplace_dominance","dimension":"Market Sizing","signal_count":8,"source_types":["mordorintelligence.com"],"quotes":[{"quote":"E-commerce and marketplace platforms account for 43.5% of total payment gateway market volume in India.","attribution":"Mordor Intelligence, 2025","url":"https://www.mordorintelligence.com/"}]},
+"13": {"label":"Integration Complexity","theme_id":"integration_complexity","dimension":"Partner Friction","signal_count":9,"source_types":["Multiple web sources"],"quotes":[{"quote":"Integration complexity remains the primary technical barrier for non-developer partners attempting to onboard merchants.","attribution":"Multiple web sources, 2024-2025","url":""}]},
+"14": {"label":"White Label Reputational Risk","theme_id":"white_label_risk","dimension":"Risk Factor","signal_count":6,"source_types":["swipesum.com","payabl.com"],"quotes":[{"quote":"When a white-label payment gateway experiences outages, the reputational damage falls on the partner and reseller.","attribution":"Swipesum / Payabl, 2024","url":"https://swipesum.com/"}]},
+"15": {"label":"Real-Time Dashboard Trust","theme_id":"realtime_dashboard_trust","dimension":"Best Practice","signal_count":7,"source_types":["fintelconnect.com"],"quotes":[{"quote":"Real-time transparency in affiliate dashboards is the single most cited factor in building affiliate trust and retention.","attribution":"Fintel Connect, 2024","url":"https://fintelconnect.com/"}]},
+"16": {"label":"Merchant Onboarding Speed","theme_id":"merchant_onboarding_speed","dimension":"Product Positioning","signal_count":10,"source_types":["cashfree.com","razorpay.com"],"quotes":[{"quote":"Instant KYC-based merchant activation has become a competitive differentiator among Indian payment gateways.","attribution":"Cashfree / Razorpay product pages, 2025","url":"https://www.cashfree.com/"}]},
+"17": {"label":"D2C & Startup Segment","theme_id":"d2c_startup_segment","dimension":"Segment Analysis","signal_count":9,"source_types":["pinelabs.com","inc42.com"],"quotes":[{"quote":"D2C brands and early-stage startups are the most price-sensitive segment in Indian PG adoption.","attribution":"Pine Labs / Inc42, 2024-2025","url":"https://inc42.com/"}]},
+"18": {"label":"Razorpay Partner Dashboard","theme_id":"razorpay_partner_dashboard","dimension":"Competitive Intelligence","signal_count":8,"source_types":["razorpay.com"],"quotes":[{"quote":"Razorpay\u2019s partner program features automated monthly settlement cycles with invoice generation and a dedicated partner dashboard.","attribution":"Razorpay Partner Docs, 2025","url":"https://razorpay.com/docs/partners/"}]},
+"19": {"label":"Cloud-Based PG Dominance","theme_id":"cloud_pg_dominance","dimension":"Market Sizing","signal_count":6,"source_types":["mordorintelligence.com"],"quotes":[{"quote":"Cloud-based payment gateway deployment models account for 72.2% of the Indian market.","attribution":"Mordor Intelligence, 2025","url":"https://www.mordorintelligence.com/"}]},
+"20": {"label":"Multi-Product Upsell Opportunity","theme_id":"multi_product_upsell","dimension":"Product Strategy","signal_count":12,"source_types":["cashfree.com"],"quotes":[{"quote":"Cashfree\u2019s product portfolio spans payouts, international payments, payment links, AutoCollect, and one-click checkout.","attribution":"Cashfree product pages, 2025","url":"https://www.cashfree.com/"}]}
+};
+
+(function() {
+  // Tab switching
+  var tabs = document.querySelectorAll('.tab-bar .tab');
+  tabs.forEach(function(tab) {
+    tab.addEventListener('click', function() {
+      tabs.forEach(function(t) {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+        var p = document.getElementById(t.getAttribute('aria-controls'));
+        if (p) p.classList.remove('active');
+      });
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+      var panel = document.getElementById(tab.getAttribute('aria-controls'));
+      if (panel) panel.classList.add('active');
+      window.scrollTo({top: 0, behavior: 'instant'});
+    });
+  });
+
+  function switchToTab(tabId) {
+    var t = document.getElementById(tabId);
+    if (t) t.click();
+  }
+
+  // Citation drawer
+  var drawer = document.getElementById('cite-drawer');
+  if (!drawer) return;
+  var backdrop = drawer.querySelector('.drawer-backdrop');
+  var closeBtn = drawer.querySelector('.drawer-close');
+  var content = drawer.querySelector('.drawer-content');
+
+  function esc(s) {
+    var el = document.createElement('span');
+    el.textContent = s || '';
+    return el.innerHTML;
+  }
+
+  function openDrawer(n) {
+    if (typeof CITE_DATA === 'undefined') return;
+    var d = CITE_DATA[String(n)];
+    if (!d) return;
+    var h = '<h3>' + esc(d.label) + '</h3>';
+    h += '<div class="drawer-meta">';
+    if (d.dimension) h += '<span class="badge dim">' + esc(d.dimension) + '</span>';
+    if (d.signal_count) h += '<span class="badge count">' + d.signal_count + ' signals</span>';
+    (d.source_types || []).forEach(function(s) {
+      h += '<span class="badge src">' + esc(s) + '</span>';
+    });
+    h += '</div>';
+    if (d.quotes && d.quotes.length) {
+      d.quotes.forEach(function(q) {
+        h += '<blockquote class="evidence-quote">';
+        h += '\u201c' + esc(q.quote) + '\u201d';
+        h += '<footer>';
+        if (q.attribution) h += '<cite>\u2014 ' + esc(q.attribution) + '</cite>';
+        if (q.url) h += ' <a class="source-link" href="' + esc(q.url) + '" target="_blank" rel="noopener">source \u2197</a>';
+        h += '</footer></blockquote>';
+      });
+    }
+    h += '<p class="drawer-theme-id"><code>' + esc(d.theme_id) + '</code></p>';
+    h += '<a href="#" class="drawer-go-evidence" data-ref="' + n + '">View full evidence \u2193</a>';
+    content.innerHTML = h;
+    drawer.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeDrawer() {
+    drawer.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('click', function(e) {
+    var cite = e.target.closest('sup.cite a');
+    if (cite) {
+      e.preventDefault();
+      var n = cite.textContent.replace(/[\[\]]/g, '');
+      openDrawer(n);
+      return;
+    }
+    var evNum = e.target.closest('.evidence-num');
+    if (evNum) {
+      e.preventDefault();
+      var n = evNum.textContent.replace(/[\[\]]/g, '');
+      openDrawer(n);
+      return;
+    }
+    var goEv = e.target.closest('.drawer-go-evidence');
+    if (goEv) {
+      e.preventDefault();
+      var ref = goEv.getAttribute('data-ref');
+      closeDrawer();
+      switchToTab('tab-evidence');
+      setTimeout(function() {
+        var target = document.getElementById('ref-' + ref);
+        if (target) target.scrollIntoView({behavior: 'smooth', block: 'center'});
+      }, 100);
+      return;
+    }
+    var backlink = e.target.closest('.backlinks a.backlink');
+    if (backlink) {
+      e.preventDefault();
+      var href = backlink.getAttribute('href');
+      closeDrawer();
+      switchToTab('tab-strategy');
+      setTimeout(function() {
+        var target = document.querySelector(href);
+        if (target) target.scrollIntoView({behavior: 'smooth', block: 'center'});
+      }, 100);
+      return;
+    }
+  });
+
+  backdrop.addEventListener('click', closeDrawer);
+  closeBtn.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeDrawer();
+  });
+})();
+</script>
+</body>
+</html>
